@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hotphrase</title>
+  <link rel="stylesheet" href="css/ui.css">
+</head>
+<body class="popup">
+  <header class="popup__head">
+    <strong class="brand">Hotphrase <span class="badge" id="plan"></span></strong>
+    <label class="switch" title="on/off">
+      <input type="checkbox" id="enabled">
+      <span class="switch__track"></span>
+      <span class="switch__label" id="enabledLabel"></span>
+    </label>
+  </header>
+  <input type="search" class="input" id="q" data-i18n-ph="searchPlaceholder" autocomplete="off">
+  <ul class="plist" id="list" aria-live="polite"></ul>
+  <footer class="popup__foot">
+    <a href="options.html" target="_blank" class="btn btn--ghost" data-i18n="manage" id="manage"></a>
+    <a href="#" class="btn btn--primary" id="upgrade" data-i18n="upgrade" hidden></a>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="src/engine.js"></script>
+  <script src="src/license.js"></script>
+  <script src="src/i18n.js"></script>
+  <script src="src/popup.js"></script>
+</body>
+</html>

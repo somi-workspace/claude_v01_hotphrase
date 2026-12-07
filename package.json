@@ -1,0 +1,18 @@
+{
+  "name": "hotphrase",
+  "version": "1.0.0",
+  "description": "Hotphrase — private text expander Chrome extension + landing site",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "watch:css": "sass --watch web/scss/site.scss:web/css/site.css extension/scss/ui.scss:extension/css/ui.css",
+    "test:unit": "TZ=Asia/Seoul node --test tests/unit/*.test.js",
+    "test:e2e": "node tests/e2e/extension.e2e.js && node tests/e2e/site.e2e.js",
+    "test": "npm run test:unit && npm run build && npm run test:e2e",
+    "icons": "node scripts/make-icons.js"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  },
+  "private": true
+}

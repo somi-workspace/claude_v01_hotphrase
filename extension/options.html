@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hotphrase</title>
+  <link rel="stylesheet" href="css/ui.css">
+</head>
+<body class="opts">
+  <header class="opts__head" data-hotphrase-off>
+    <div class="wrap opts__headin">
+      <strong class="brand">Hotphrase <span class="badge" id="plan"></span></strong>
+      <nav class="tabs" role="tablist">
+        <a href="#snippets" class="tabs__a" data-tab="snippets" data-i18n="snippets"></a>
+        <a href="#settings" class="tabs__a" data-tab="settings" data-i18n="settings"></a>
+        <a href="#license" class="tabs__a" data-tab="license" data-i18n="license"></a>
+        <a href="#help" class="tabs__a" data-tab="help" data-i18n="help"></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card welcome" id="welcome" hidden>
+      <h2 data-i18n="welcomeTitle"></h2>
+      <p data-i18n="welcomeBody"></p>
+      <textarea class="input" id="tryBox" rows="3" data-i18n-ph="tryHere"></textarea>
+    </section>
+
+    <section class="panel" data-hotphrase-off data-panel="snippets">
+      <div class="toolbar">
+        <input type="search" class="input" id="q" data-i18n-ph="searchPlaceholder">
+        <button class="btn btn--primary" id="newBtn" data-i18n="newSnippet"></button>
+      </div>
+      <p class="muted" id="limitNote"></p>
+      <div class="grid">
+        <ul class="slist" id="list"></ul>
+        <form class="card editor" id="editor" hidden novalidate>
+          <label class="field"><span data-i18n="shortcut"></span>
+            <input class="input" id="fShortcut" maxlength="32" autocomplete="off" required>
+            <small class="muted" data-i18n="shortcutHint"></small>
+          </label>
+          <label class="field"><span data-i18n="title"></span>
+            <input class="input" id="fTitle" maxlength="200" autocomplete="off">
+          </label>
+          <label class="field"><span data-i18n="body"></span>
+            <textarea class="input" id="fBody" rows="8" maxlength="20000" required></textarea>
+            <small class="muted" data-i18n="bodyHint"></small>
+          </label>
+          <div class="msg" id="fMsg" role="alert"></div>
+          <div class="preview"><span class="muted" data-i18n="preview"></span><pre id="fPreview"></pre></div>
+          <div class="row">
+            <button type="button" class="btn btn--danger" id="delBtn" data-i18n="del"></button>
+            <span class="spacer"></span>
+            <button type="button" class="btn btn--ghost" id="cancelBtn" data-i18n="cancel"></button>
+            <button type="submit" class="btn btn--primary" data-i18n="save"></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel" data-hotphrase-off data-panel="settings" hidden>
+      <div class="card">
+        <h3 data-i18n="disabledSites"></h3>
+        <textarea class="input" id="sites" rows="5" spellcheck="false"></textarea>
+        <small class="muted" data-i18n="disabledSitesHint"></small>
+        <div class="row"><button class="btn btn--primary" id="saveSettings" data-i18n="saveSettings"></button></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="backup"></h3>
+        <div class="row">
+          <button class="btn btn--ghost" id="exportBtn" data-i18n="exportBtn"></button>
+          <label class="btn btn--ghost"><span data-i18n="importBtn"></span><input type="file" id="importFile" accept="application/json,.json" hidden></label>
+        </div>
+        <p class="muted" id="backupMsg"></p>
+      </div>
+      <p class="muted" id="stats"></p>
+    </section>
+
+    <section class="panel" data-hotphrase-off data-panel="license" hidden>
+      <div class="card">
+        <p data-i18n="proPitch"></p>
+        <p><a class="btn btn--primary" id="buyBtn" target="_blank" rel="noopener" data-i18n="buy"></a></p>
+        <label class="field"><span data-i18n="licenseKey"></span>
+          <input class="input" id="licKey" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX">
+        </label>
+        <div class="row">
+          <button class="btn btn--primary" id="activateBtn" data-i18n="activate"></button>
+          <button class="btn btn--ghost" id="removeKeyBtn" data-i18n="licRemove" hidden></button>
+        </div>
+        <p class="msg" id="licMsg" role="status"></p>
+      </div>
+    </section>
+
+    <section class="panel" data-hotphrase-off data-panel="help" hidden>
+      <div class="card"><pre class="help" data-i18n="helpBody"></pre></div>
+    </section>
+
+    <p class="muted foot" data-i18n="privacyNote"></p>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="src/engine.js"></script>
+  <script src="src/license.js"></script>
+  <script src="src/i18n.js"></script>
+  <script src="src/options.js"></script>
+  <script src="src/content.js"></script>
+</body>
+</html>
