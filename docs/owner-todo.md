@@ -11,14 +11,15 @@
 - Cloudflare 계정을 만들고 **Domains → Register**에서 `hotphrase.app`을 구매합니다. 자동 갱신을 켜 두세요.
 - 다른 도메인을 사면 `hotphrase.app` 문자열을 일괄 교체해야 합니다. Claude에게 요청하세요.
 
-### 2. GitHub 저장소 + Cloudflare Pages 배포 (20분, 0원)
-1. GitHub에 비공개 저장소를 만들고 이 프로젝트를 push합니다.
-   - 저장소를 Claude Code 세션에 연결하면 Claude가 push할 수 있습니다.
-2. Cloudflare 대시보드 → **Workers & Pages → Create → Pages → Connect to Git**에서 저장소를 선택합니다.
-   - Build command: *(비움)*
-   - Build output directory: `web`
-3. Custom domains에 `hotphrase.app`을 추가합니다.
-4. `https://hotphrase.app` 접속을 확인합니다.
+### 2. Cloudflare 배포 (20분, 0원)
+GitHub 저장소: `somi-workspace/claude_v01_hotphrase` (업로드 완료)
+1. dash.cloudflare.com → **Workers & Pages → Create → Import a repository** → 저장소 선택
+2. 설정 (저장소의 `wrangler.jsonc`가 `web/` 폴더를 배포하도록 되어 있음)
+   - Project name: `hotphrase` (wrangler.jsonc의 name과 같아야 함)
+   - Build command: *(비움)* · Deploy command: `npx wrangler deploy` (기본값 그대로)
+   - API token: "Create new token" 그대로 (자동 생성) · 환경변수: 없음
+3. Deploy → `https://hotphrase.<계정>.workers.dev` 주소 확인
+4. (도메인 구매 후) 프로젝트 → Settings → Domains & Routes에서 `hotphrase.app` 추가
 
 ### 3. Polar 판매자 계정 (30분 + 심사)
 1. polar.sh에 가입하고 Organization을 만듭니다.

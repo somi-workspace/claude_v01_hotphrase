@@ -4,7 +4,7 @@
 
 ```
 [사용자 PC: 크롬 확장] ──라이선스 키만 전송──▶ [Polar API]  (결제·환불·세금·키 발급: Polar 담당)
-[웹사이트 hotphrase.app] = Cloudflare Pages 정적 파일 (서버 없음)
+[웹사이트 hotphrase.app] = Cloudflare Workers 정적 자산(wrangler.jsonc → web/) (서버 코드 없음)
 ```
 
 - 관리할 서버, 데이터베이스, API 키가 **없습니다.**
@@ -41,7 +41,7 @@
 2. `extension/manifest.json`의 `version` 올리기 (예: 1.0.0 → 1.0.1)
 3. `npm run build` → `dist/hotphrase-x.y.z.zip` 생성
 4. 크롬 웹 스토어 개발자 대시보드 → 패키지 → 새 패키지 업로드 → 심사 제출 (보통 1~3일)
-5. 웹사이트 변경은 Git push만 하면 Cloudflare Pages가 자동 배포 (아래 연결 후)
+5. 웹사이트 변경은 Git push만 하면 Cloudflare가 자동 배포 (아래 연결 후)
 
 ### 웹사이트 로컬 작업 (VS Code Live Server)
 

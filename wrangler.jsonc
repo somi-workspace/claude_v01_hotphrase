@@ -1,0 +1,10 @@
+// Cloudflare Workers (static assets) deploy config — serves the web/ folder. No server code.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hotphrase",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./web",
+    "not_found_handling": "404-page"
+  }
+}
